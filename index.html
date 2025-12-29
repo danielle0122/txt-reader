@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TXT Reader</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui;
+      background: #f6f1e7;
+      color: #222;
+    }
+    header {
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+    }
+    #content {
+      padding: 16px;
+      line-height: 1.8;
+      font-size: 18px;
+      white-space: pre-wrap;
+    }
+    .controls {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: #fff;
+      display: flex;
+      gap: 8px;
+      padding: 8px;
+      box-shadow: 0 -2px 6px rgba(0,0,0,.1);
+    }
+  </style>
+</head>
+
+<body>
+  <header>TXT Reader</header>
+
+  <input type="file" accept=".txt" onchange="loadFile(this)" />
+
+  <div id="content">📖 导入 TXT 开始阅读</div>
+
+  <div class="controls">
+    <button onclick="fontSize+=2;apply()">A+</button>
+    <button onclick="fontSize-=2;apply()">A-</button>
+    <button onclick="toggleBg()">🌙</button>
+  </div>
+
+<script>
+let fullText = '';
+let fontSize = 18;
+let dark = false;
+
+function loadFile(input) {
+  const file = input.files[0];
+  const reader = new FileReader();
+  reader.onload = () => {
+    fullText = reader.result;
+    localStorage.setItem('book', fullText);
+    render();
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function render() {
+  document.getElementById('content').innerText = fullText;
+  apply();
+}
+
+function apply() {
+  document.getElementById('content').style.fontSize = fontSize + 'px';
+}
+
+function toggleBg() {
+  dark = !dark;
+  document.body.style.background = dark ? '#111' : '#f6f1e7';
+  document.body.style.color = dark ? '#eee' : '#222';
+}
+
+if (localStorage.getItem('book')) {
+  fullText = localStorage.getItem('book');
+  render();
+}
+</script>
+</body>
+</html>
